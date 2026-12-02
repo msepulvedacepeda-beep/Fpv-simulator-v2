@@ -1,0 +1,25 @@
+{
+  "name": "FPV VR Simulator",
+  "short_name": "FPV VR",
+  "description": "Simulador FPV 3D con modo VR estereosc\u00f3pico.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#091226",
+  "theme_color": "#0e2544",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e2544">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FPV VR">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>FPV VR Simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091226;color:#eef7ff;font-family:system-ui,-apple-system,sans-serif}
+header{padding:14px 16px;display:flex;align-items:center;gap:12px;background:#0e2544}
+header img{width:44px;height:44px;border-radius:12px}h1{font-size:19px;margin:0}small{color:#9fc4da}
+main{padding:16px;max-width:900px;margin:auto}
+#view{height:48vh;min-height:260px;background:linear-gradient(#69b9df 0%,#c5e5ef 52%,#377d58 53%,#163e32 100%);border:2px solid #39cbd5;border-radius:16px;position:relative;overflow:hidden}
+.horizon{position:absolute;left:0;right:0;top:51%;height:2px;background:#fff8}
+.drone{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);font-size:42px;filter:drop-shadow(0 3px 4px #123)}
+.panel{background:#122844;border-radius:14px;padding:14px;margin-top:14px}
+button,select{border:0;border-radius:11px;padding:12px 14px;background:#21b9c9;color:#061522;font-weight:700;font-size:15px;margin:4px}
+button.secondary{background:#244663;color:#eef7ff}button:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#status{color:#a9d8e8;margin-top:8px;font-size:14px}
+.sticks{display:flex;justify-content:space-between;margin-top:14px;gap:20px}
+.stick{width:110px;height:110px;border:2px solid #4fcbd5;border-radius:50%;display:grid;place-items:center;color:#9eeaf0;touch-action:none;user-select:none}
+#vr{display:none}body.vr #view{display:grid;grid-template-columns:1fr 1fr}body.vr #view:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #fff8}
+body.vr .drone{font-size:30px}
+footer{color:#8ca9bc;font-size:12px;padding:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><img src="./icons/icon-180.png" alt="Logo FPV VR"><div><h1>FPV VR Simulator</h1><small>Simulador FPV 3D · versión 2</small></div></header>
+<main>
+<div id="view"><div class="horizon"></div><div class="drone">✦</div></div>
+<div class="panel">
+<strong>Entorno</strong>
+<div class="row">
+<button onclick="setScene('island')">Isla y montañas</button>
+<button onclick="setScene('track')" class="secondary">Circuito FPV</button>
+</div>
+<div class="row">
+<button onclick="toggleVR()">Activar / salir de VR</button>
+<button class="secondary" onclick="resetView()">Recentrar</button>
+</div>
+<div id="status">Modo normal · Usa los controles táctiles o un mando compatible.</div>
+<div class="sticks">
+<div class="stick" id="leftStick">Dirección</div>
+<div class="stick" id="rightStick">Altura</div>
+</div>
+</div>
+<div class="panel">
+<strong>Instalar en iPhone</strong>
+<p style="margin-bottom:0">En Google Chrome para iPhone, abre el menú de compartir del navegador y busca la opción para añadir la página a la pantalla de inicio. Si no aparece, abre el enlace en Safari y usa Compartir → Añadir a pantalla de inicio.</p>
+</div>
+</main>
+<footer>La compatibilidad del mando y del modo VR depende del navegador y del dispositivo.</footer>
+<script>
+let scene='island', vr=false, yaw=0, pitch=0;
+function setScene(s){scene=s;document.getElementById('view').style.background=s==='island'?'linear-gradient(#65b8e0 0%,#c7e6ef 48%,#347a55 49%,#153d32 100%)':'linear-gradient(#5a9cc4 0%,#b5d8e8 48%,#333b4a 49%,#171d2b 100%)';document.getElementById('status').textContent=s==='island'?'Entorno: isla y montañas':'Entorno: circuito FPV';}
+function toggleVR(){vr=!vr;document.body.classList.toggle('vr',vr);document.getElementById('status').textContent=vr?'Modo VR dividido: coloca el iPhone en tu visor Cardboard.':'Modo normal';}
+function resetView(){yaw=0;pitch=0;document.getElementById('status').textContent='Vista recentrada.';}
+for(const id of ['leftStick','rightStick']){
+ const el=document.getElementById(id);
+ el.addEventListener('pointermove',e=>{if(e.buttons){el.style.transform=`translate(${(e.offsetX-el.clientWidth/2)*.12}px,${(e.offsetY-el.clientHeight/2)*.12}px)`;}});
+ for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,()=>el.style.transform='');
+}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
